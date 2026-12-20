@@ -1,3 +1,9 @@
+# VoiceHub Engine
+
+Free Android TTS engine APK, fork of NekoSpeak (MIT). See [docs/VOICEHUB.md](docs/VOICEHUB.md) and [NOTICE.md](NOTICE.md).
+
+---
+
 <p align="center">
   <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" height="128" alt="NekoSpeak: a white cat with a speech waveform on purple">
 </p>

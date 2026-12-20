@@ -11,11 +11,11 @@ android {
     compileSdk { version = release(37) { minorApiLevel = 2 } }
 
     defaultConfig {
-        applicationId = "com.nekospeak.tts"
+        applicationId = "com.tranmanhtuanlabs.voicehub"
         minSdk = 26
         targetSdk = 35
-        versionCode = 26
-        versionName = "1.5.9"
+        versionCode = 1
+        versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -53,6 +53,13 @@ android {
         }
     }
 
+    // VoiceHub distribution flavors: website may offer direct engine APK install, PlayStore links only.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("website") { dimension = "distribution"; buildConfigField("boolean", "INSTALL_EXTERNAL_ENGINES", "true") }
+        create("playstore") { dimension = "distribution"; buildConfigField("boolean", "INSTALL_EXTERNAL_ENGINES", "false") }
+    }
+
     buildTypes {
         debug {
             // Opt-in USB verification never overwrites the user’s active development TTS engine.
@@ -88,6 +95,9 @@ android {
         compose = true
         buildConfig = true
     }
+
+    // eSpeak-NG (GPL) data is excluded from VoiceHub release packaging.
+    androidResources { ignoreAssetsPattern = "espeak-ng-data" }
 
     packaging {
         // The signed Reverb PIE is launched from the read-only native library directory.

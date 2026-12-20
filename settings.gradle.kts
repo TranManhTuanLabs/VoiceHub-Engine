@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NekoSpeak"
+rootProject.name = "VoiceHub-Engine"
 include(":app", ":core", ":g2p", ":audio", ":data", ":native", ":runtime-onnx", ":engines", ":service")

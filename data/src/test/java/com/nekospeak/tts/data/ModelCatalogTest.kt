@@ -6,7 +6,7 @@ import org.junit.Test
 class ModelCatalogTest {
     @Test fun languageComponentsAreNeverSelectableSpeechEngines() {
         assertEquals(setOf("libtashkeel", "misaki_bart"), ModelRepository.languageComponents.map { it.id }.toSet())
-        assertEquals(setOf("phonon_40m_en", "phonon_multi_onnx", "pocket_v1", "kitten2_nano_en", "kitten2_mini_en", "supertonic", "kokoro_v1.0", SpeechModelIdentity.PARADEE_ENGLISH_ID) + SpeechModelIdentity.indicModels + setOf("mithi_tiny", "mithi_edge", "mithi_flash", "reverb_q8"), ModelRepository.speechModels.map { it.id }.toSet())
+        assertEquals(setOf("vieneu_nano", "pocket_v1", "kitten2_nano_en", "kitten2_mini_en", "supertonic", "kokoro_v1.0", SpeechModelIdentity.PARADEE_ENGLISH_ID) + SpeechModelIdentity.indicModels + setOf("mithi_tiny", "mithi_edge", "mithi_flash"), ModelRepository.speechModels.map { it.id }.toSet())
         assertTrue(ModelRepository.speechModels.all { it.isSpeechEngine })
         assertEquals(ModelRepository.models.size, ModelRepository.speechModels.size + ModelRepository.languageComponents.size)
     }

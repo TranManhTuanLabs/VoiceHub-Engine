@@ -74,10 +74,6 @@ object ModelRepository {
     val models =
         listOf(
             paradee,
-            MultilingualPhonon.model,
-            ModelInfo(PhononImport.ID, "Phonon 40M · English",
-                "75.1 MB · ARM64 · English. By tapping Download you agree to comply with Gradium’s CC BY-NC 4.0 license (noncommercial use only; attribution required). Unmodified weights via the ldenoue mirror.",
-                PhononImport.files.keys.map { ModelFile("phonon40/$it", "${PhononImport.MIRROR}/$it", it) }),
             ModelInfo("kitten2_mini_en", "KittenTTS 2 Mini · English",
                 "INT4 · 53.2 MB · eleven English presets with the v2 style bank. Separate from Kitten Nano.",
                 listOf("config.json", "vocab.json", "voices_en.npz", "kitten_tts_2_mini_int4.onnx").map {
@@ -205,7 +201,9 @@ object ModelRepository {
                 files = Supertonic3Catalog.files,
                 version = "3",
             ),
-        ) + IndicCatalog.models + MithiCatalog.models + ModelInfo("reverb_q8", "Reverb-TTS · Q8", "Software Mansion AI Labs · 16 presets, 7 languages · 875 MB · ARM64 Android 9+. Slow CPU synthesis; not recommended for continuous reading. Download for noncommercial use under CC BY-NC 4.0 and the Boson / Meta codec terms. Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Right Reserved.", listOf(ModelFile("reverb_q8/reverb-tts-q8_0.gguf", "https://huggingface.co/JRufer/Reverb-TTS-GGUF/resolve/180f437fe7970f1cb2a5e09bea4c168ee67899e0/reverb-tts-q8_0.gguf", "reverb-tts-q8_0.gguf")))
+            // VieNeu Nano: model downloads in-app on demand, never bundled. Clone voice is v1.1, not v1.
+            ModelInfo("vieneu_nano", "VieNeu Nano · Vietnamese", "Vietnamese local voice (Apache-2.0 model). Downloads in-app on first use (~280 MB), runs offline via ONNX Runtime. Voice cloning arrives in v1.1.", listOf(ModelFile("vieneu/nano.onnx", "https://huggingface.co/VieNeu-TTS/VieNeu-TTS-v3-Nano/resolve/main/model.onnx", "VieNeu Nano ONNX")), version = "v3-nano"),
+        ) + IndicCatalog.models + MithiCatalog.models
 
     val speechModels = models.filter { it.isSpeechEngine }
     val languageComponents = models.filterNot { it.isSpeechEngine }

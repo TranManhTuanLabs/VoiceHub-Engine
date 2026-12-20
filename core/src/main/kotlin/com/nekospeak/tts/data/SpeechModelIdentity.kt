@@ -1,7 +1,7 @@
 package com.nekospeak.tts.data
 
 enum class SpeechModelIdentity {
-    Kokoro, Kitten, Kitten2, Phonon, PhononMultilingual, Reverb, IndicTiny, Mithi, Pocket, Supertonic, Moss, ParadeeEnglish, PiperVoice, LegacyPiper, RemovedOmniVoice, Unknown;
+    Kokoro, Kitten, Kitten2, Phonon, PhononMultilingual, Reverb, IndicTiny, Mithi, Pocket, Supertonic, VieNeu, Moss, ParadeeEnglish, PiperVoice, LegacyPiper, RemovedOmniVoice, Unknown;
 
     companion object {
         val indicModels = setOf("indic_tiny_hi", "indic_tiny_ta", "indic_tiny_bn", "indic_tiny_te", "indic_tiny_ml", "indic_tiny_gu", "indic_tiny_pa", "indic_tiny_kn", "indic_tiny_mr", "indic_tiny_as", "indic_tiny_or", "indic_tiny_en")
@@ -16,6 +16,7 @@ enum class SpeechModelIdentity {
             "phonon_multi_onnx" -> PhononMultilingual
             "pocket_v1" -> Pocket
             "supertonic" -> Supertonic
+            "vieneu_nano" -> VieNeu
             "moss_nano" -> Moss
             PARADEE_ENGLISH_ID -> ParadeeEnglish
             else -> when {
