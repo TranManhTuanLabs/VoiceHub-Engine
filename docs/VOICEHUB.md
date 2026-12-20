@@ -22,3 +22,8 @@ Package: `com.tranmanhtuanlabs.voicehub`. App name: VoiceHub Engine.
 ## Version / updates
 Settings shows version + based-on attribution + releases link for checking
 new versions. Model versions are pinned in the catalog entry.
+
+## Icon
+Temporary launcher art: SeeLess-derived v2 (teal), approved 2026-12-20.
+Stored as base64 text and decoded at build time; a proper iconset is
+queued in `docs/TASK_QUEUE.md`.

@@ -304,3 +304,31 @@ tasks.register("testCoverage", JacocoReport::class) {
         println("Coverage report: file://${file("$buildDir/reports/coverage/index.html")}")
     }
 }
+
+// Temporary VoiceHub launcher icon: decode the base64 artwork into a generated
+// drawable so the approved v2 art ships until the proper iconset replaces it
+// (see docs/TASK_QUEUE.md). Text encoding is used because this installation's
+// GitHub connector only pushes UTF-8 files.
+val voiceHubIconSource = file("src/main/icon/voicehub-launcher-icon.png.b64")
+val voiceHubIconResDir = layout.buildDirectory.dir("generated/voicehub-icon/res").get().asFile
+val decodeVoiceHubLauncherIcon by tasks.registering {
+    inputs.file(voiceHubIconSource)
+    outputs.dir(voiceHubIconResDir)
+    doLast {
+        val outDir = File(voiceHubIconResDir, "drawable-nodpi")
+        outDir.mkdirs()
+        val pngBytes = java.util.Base64.getMimeDecoder()
+            .decode(voiceHubIconSource.readText())
+        File(outDir, "ic_launcher_art.png").writeBytes(pngBytes)
+    }
+}
+android {
+    // Generated icon drawable joins the normal resource merge.
+    sourceSets["main"].res.srcDir(voiceHubIconResDir)
+}
+tasks.configureEach {
+    // Resource merging must wait for the decoded icon to exist.
+    if (name.contains("Resources")) {
+        dependsOn(decodeVoiceHubLauncherIcon)
+    }
+}

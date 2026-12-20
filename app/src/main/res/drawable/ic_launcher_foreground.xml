@@ -1,9 +1,7 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <!-- Material Symbols graphic_eq, standard icon path, scaled into adaptive safe zone -->
-    <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="3.36" android:translateY="3.36">
-        <path android:fillColor="#FFFFFF"
-            android:pathData="M7,18h2V6L7,6v12zM11,22h2V2h-2v20zM15,18h2V6h-2v12zM19,14h2v-4h-2v4zM3,14h2v-4L3,10v4z"/>
-    </group>
-</vector>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Temporary VoiceHub launcher art (SeeLess-derived v2): inset keeps the whole
+     artwork inside the adaptive-icon mask until the proper iconset lands.
+     The bitmap is decoded at build time from app/src/main/icon/*.b64. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_launcher_art"
+    android:inset="16dp" />
