@@ -14,6 +14,7 @@ object SpeechModelDefaults {
             SpeechModelIdentity.Kitten2 -> "kitten2:en:eleanor"
             SpeechModelIdentity.Kitten -> "expr-voice-2-f"
             SpeechModelIdentity.Supertonic -> "supertonic_M1"
+            SpeechModelIdentity.VieNeu -> "vieneu_default"
             SpeechModelIdentity.Moss -> EngineSelection.BUNDLED_VOICE
             SpeechModelIdentity.PiperVoice -> modelId.removePrefix("piper_")
             SpeechModelIdentity.Kokoro, SpeechModelIdentity.LegacyPiper,
@@ -49,6 +50,7 @@ object SpeechModelDefaults {
             }
 
             SpeechModelIdentity.Moss -> false
+            SpeechModelIdentity.VieNeu -> voiceId == "vieneu_default"
 
             SpeechModelIdentity.PiperVoice -> {
                 voiceId == modelId.removePrefix("piper_")
@@ -74,6 +76,7 @@ object SpeechModelDefaults {
             SpeechModelIdentity.Pocket -> "Built-in text tokenizer and voice encoder; no separate phonemizer needed."
             SpeechModelIdentity.Moss -> "Retired model. Existing recordings are kept."
             SpeechModelIdentity.Supertonic -> "Built-in multilingual text processing; no separate phonemizer needed."
+            SpeechModelIdentity.VieNeu -> "Vietnamese VieNeu Nano ONNX voice; model downloads in-app on demand."
             SpeechModelIdentity.RemovedOmniVoice, SpeechModelIdentity.Unknown -> "Model-specific text processing."
         }
 }
