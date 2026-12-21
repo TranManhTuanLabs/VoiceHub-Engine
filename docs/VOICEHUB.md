@@ -1,7 +1,7 @@
 # VoiceHub Engine
 
 Free, open-source Android TTS engine APK. Fork of NekoSpeak (MIT, see NOTICE).
-Package: `com.tranmanhtuanlabs.voicehub`. App name: VoiceHub Engine.
+Package: `com.tranmanhtuanlabs.voicehub`. App name: VoiceHub. Repo: VoiceHub-TTS-Engine.
 
 ## Builds
 - `website` flavor: may offer direct download/install of external engine APKs.
