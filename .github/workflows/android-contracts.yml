@@ -1,7 +1,21 @@
 name: Android contracts
-on: [push, pull_request]
+on:
+  push:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - '.github/workflows/**'
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - '.github/workflows/**'
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   host-and-debug:
     runs-on: ubuntu-latest
@@ -23,3 +37,31 @@ jobs:
           :data:testDebugUnitTest :engines:testDebugUnitTest :service:testDebugUnitTest
           :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
           -x :app:testCoverageReport
+      - name: Prepare website universal debug APK
+        if: github.event_name != 'pull_request'
+        run: |
+          ls -R app/build/outputs/apk/website/debug
+          APK=$(find app/build/outputs/apk/website/debug -name '*universal*debug.apk' | head -n 1)
+          test -n "$APK"
+          if [[ "$GITHUB_REF" == refs/heads/feature/* ]]; then SUFFIX="-branch"; else SUFFIX=""; fi
+          TAG="v0.1.0-${GITHUB_RUN_NUMBER}${SUFFIX}"
+          FILE="VoiceHub-${GITHUB_RUN_NUMBER}${SUFFIX}.apk"
+          cp "$APK" "$FILE"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+      - name: Publish APK pre-release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --target "$GITHUB_REF_NAME" --prerelease --title "VoiceHub $TAG" --notes "Debug test build from CI run ${GITHUB_RUN_NUMBER} on ${GITHUB_REF_NAME}. Website flavor, universal APK." "$FILE"
+      - name: Clean older preview pre-releases for this branch
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/heads/feature/* ]]; then
+            gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate | jq -r --arg target "$GITHUB_REF_NAME" --arg tag "$TAG" '.[] | select(.prerelease and .target_commitish == $target and (.tag_name | test("-branch$")) and .tag_name != $tag) | .tag_name' | while read -r old; do gh release delete "$old" --yes --cleanup-tag; done
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate | jq -r --arg target "$GITHUB_REF_NAME" --arg tag "$TAG" '.[] | select(.prerelease and .target_commitish == $target and (.tag_name | test("^v[0-9.]+-[0-9]+$")) and .tag_name != $tag) | .tag_name' | while read -r old; do gh release delete "$old" --yes --cleanup-tag; done
+          fi
