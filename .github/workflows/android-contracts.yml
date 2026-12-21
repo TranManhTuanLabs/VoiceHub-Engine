@@ -35,7 +35,9 @@ jobs:
         run: >-
           ./gradlew :core:test :audio:test :g2p:test :native:testDebugUnitTest
           :data:testDebugUnitTest :engines:testDebugUnitTest :service:testDebugUnitTest
-          :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
+          :app:testWebsiteDebugUnitTest :app:testPlaystoreDebugUnitTest
+          :app:assembleWebsiteDebug :app:assemblePlaystoreDebug
+          :app:assembleWebsiteDebugAndroidTest
           -x :app:testCoverageReport
       - name: Prepare website universal debug APK
         if: github.event_name != 'pull_request'
