@@ -10,7 +10,7 @@ object EngineSelection {
     fun permitsExternalId(id: String): Boolean = when (SpeechModelIdentity.from(id)) {
         SpeechModelIdentity.PiperVoice -> externalPiper.matches(id)
         SpeechModelIdentity.Reverb, SpeechModelIdentity.Mithi, SpeechModelIdentity.IndicTiny, SpeechModelIdentity.Kokoro, SpeechModelIdentity.Kitten2, SpeechModelIdentity.Phonon, SpeechModelIdentity.PhononMultilingual, SpeechModelIdentity.Supertonic,
-        SpeechModelIdentity.Pocket, SpeechModelIdentity.ParadeeEnglish -> true
+        SpeechModelIdentity.Pocket, SpeechModelIdentity.ParadeeEnglish, SpeechModelIdentity.VieNeu -> true
         SpeechModelIdentity.Kitten, SpeechModelIdentity.LegacyPiper, SpeechModelIdentity.Unknown, SpeechModelIdentity.Moss,
         SpeechModelIdentity.RemovedOmniVoice -> false
     }
