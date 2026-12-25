@@ -22,8 +22,9 @@ class ModelCatalogTest {
             assertFalse(SpeechModelDefaults.acceptsVoice(bank.id,"af_heart"))
             assertEquals(lang,ReaderVoices.voiceIdToLocale(SpeechModelDefaults.voice(bank.id)).language)
         }
-        val p = ModelRepository.models.single { it.id == PhononImport.ID }
-        assertTrue(p.files.all { it.downloadUrl.startsWith(PhononImport.MIRROR + "/") })
+        // Licence guard: CC BY-NC models stay out of the catalogue.
+        assertFalse(ModelRepository.models.any { it.id == PhononImport.ID })
+        assertFalse(ModelRepository.models.any { it.id == "reverb_q8" })
     }
 
     @Test fun presetsBelongToTheirOwnRelease() {
