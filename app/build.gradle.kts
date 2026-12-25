@@ -1,5 +1,4 @@
 import java.util.Properties
-import java.util.Base64
 
 plugins {
     id("com.android.application")
@@ -318,7 +317,7 @@ val decodeVoiceHubLauncherIcon by tasks.registering {
     doLast {
         val outDir = File(voiceHubIconResDir, "drawable-nodpi")
         outDir.mkdirs()
-        val pngBytes = Base64.getMimeDecoder()
+        val pngBytes = java.util.Base64.getMimeDecoder()
             .decode(voiceHubIconSource.readText())
         File(outDir, "ic_launcher_art.png").writeBytes(pngBytes)
     }
@@ -328,8 +327,8 @@ android {
     sourceSets["main"].res.srcDir(voiceHubIconResDir)
 }
 tasks.configureEach {
-    // Resource merging must wait for the decoded icon to exist.
-    if (name.contains("Resources")) {
+    // Resource merging and source-set mapping must wait for the decoded icon.
+    if (name.contains("Resources") || name.contains("SourceSetPaths")) {
         dependsOn(decodeVoiceHubLauncherIcon)
     }
 }
