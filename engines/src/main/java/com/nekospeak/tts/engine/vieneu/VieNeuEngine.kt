@@ -26,7 +26,7 @@ class VieNeuEngine(
     }
 
     override suspend fun synthesize(request: SynthesisRequest, sink: TtsAudioSink) {
-        check(ready || initialize()) { "VieNeu model not downloaded yet. Open VoiceHub Engine and download VieNeu Nano first." }
+        check(ready || initialize()) { "VieNeu model not downloaded yet. Open VoiceHub and download VieNeu Nano first." }
         // Graph IO wiring (sea-g2p phonemizer + flow-matching decode) lands with the
         // verified Nano export; fail loudly instead of emitting wrong audio.
         throw IllegalStateException("VieNeu synthesis graph wiring pending verified Nano export")
