@@ -332,4 +332,9 @@ tasks.configureEach {
     if (name.contains("Resources") || name.contains("SourceSetPaths")) {
         dependsOn(decodeVoiceHubLauncherIcon)
     }
+    // AGP implicit-dependency guard: manifest packaging reads deep-link output.
+    val manifestVariant = Regex("^process(.+)ManifestForPackage$").find(name)?.groupValues?.get(1)
+    if (manifestVariant != null) {
+        dependsOn("extractDeepLinks$manifestVariant")
+    }
 }
