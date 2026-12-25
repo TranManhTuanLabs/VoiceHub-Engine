@@ -16,6 +16,8 @@ android {
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
+    // Java sources here call Kotlin Intrinsics, so stdlib must be explicit.
+    implementation(libs.kotlin.stdlib)
     api(libs.onnxruntime)
     testImplementation(libs.junit)
 }
