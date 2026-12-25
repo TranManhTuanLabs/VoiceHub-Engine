@@ -329,7 +329,7 @@ android {
 }
 tasks.configureEach {
     // Resource merging and source-set mapping must wait for the decoded icon.
-    if (name.contains("Resources") || name.contains("SourceSetPaths")) {
+    if (name.contains("Resources") || name.contains("SourceSetPaths") || name.contains("DeepLinks")) {
         dependsOn(decodeVoiceHubLauncherIcon)
     }
     // AGP implicit-dependency guard: manifest packaging reads deep-link output.
