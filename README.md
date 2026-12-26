@@ -1,30 +1,18 @@
-# VoiceHub Engine
+# VoiceHub – TTS Engine
 
-Free Android TTS engine APK, fork of NekoSpeak (MIT). See [docs/VOICEHUB.md](docs/VOICEHUB.md) and [NOTICE.md](NOTICE.md).
+Free Android text-to-speech (TTS) engine with offline neural voices, including Vietnamese.
+
+[![Android](https://img.shields.io/badge/Android-8.0%2B-green)](https://github.com/TranManhTuanLabs/VoiceHub-TTS-Engine/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Download APK](https://img.shields.io/badge/Download-APK-orange)](https://github.com/TranManhTuanLabs/VoiceHub-TTS-Engine/releases)
+
+VoiceHub installs as a system TTS engine: other apps (readers, SeeLess, accessibility tools) can pick its voices in Android Text-to-speech settings. Speech runs on-device; extra voice models download once in-app. No account, no cloud synthesis.
+
+- Vietnamese voice: VieNeu Nano (model downloads in-app; synthesis wiring in progress)
+- Bundled/downloadable offline voices from the NekoSpeak engine family (Kokoro, KittenTTS, Pocket, Piper)
+- Free, no Pro tier
+
+Fork of [NekoSpeak](https://github.com/siva-sub/NekoSpeak) (MIT) — see [NOTICE.md](NOTICE.md) and [docs/VOICEHUB.md](docs/VOICEHUB.md). Upstream documentation below is kept for reference; names/links there refer to NekoSpeak.
 
 ---
-
-<p align="center">
-  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" height="128" alt="NekoSpeak: a white cat with a speech waveform on purple">
-</p>
-
-# NekoSpeak
-
-[![Release: v1.5.9](screenshots/badges/release.svg)](https://github.com/siva-sub/NekoSpeak/releases/tag/v1.5.9) [![Android 8.0 or newer](screenshots/badges/android.svg)](https://github.com/siva-sub/NekoSpeak/releases/tag/v1.5.9) [![Kotlin 2.4.21](screenshots/badges/kotlin.svg)](https://github.com/siva-sub/NekoSpeak/blob/v1.5.9/gradle/libs.versions.toml) [![ONNX Runtime 1.27.0](screenshots/badges/onnx.svg)](https://github.com/siva-sub/NekoSpeak/blob/v1.5.9/gradle/libs.versions.toml) [![App code: MIT](screenshots/badges/license.svg)](https://github.com/siva-sub/NekoSpeak/blob/v1.5.9/LICENSE)
-
-[![Download APKs](screenshots/badges/download.svg)](https://github.com/siva-sub/NekoSpeak/releases/tag/v1.5.9)
-
-Read a selection, a book or a document aloud through Android’s text-to-speech service. Speech is generated on the device. The starter voices work offline; additional models and voices require a one-time download. No account or cloud synthesis service is required.
-
-[Reader setup](#start-reading) · [Screenshots](#screenshots) · [Guides](docs/README.md) · [Release notes](docs/RELEASE_NOTES.md)
-
-**Install NekoSpeak 1.5.9 (Android 8.0+):** [ARM64 / ARMv8 (`arm64-v8a`)](https://github.com/siva-sub/NekoSpeak/releases/download/v1.5.9/NekoSpeak-1.5.9-arm64.apk) · [32-bit ARM (`armeabi-v7a`)](https://github.com/siva-sub/NekoSpeak/releases/download/v1.5.9/NekoSpeak-1.5.9-armeabi-v7a.apk) · [Universal](https://github.com/siva-sub/NekoSpeak/releases/download/v1.5.9/NekoSpeak-1.5.9-universal.apk). Use ARM64 for most modern phones, ARMv7 for a 32-bit Android system, or Universal if you’re unsure which ARM version you have. All three install the same app; pick one.
-
-The universal APK includes both ARM variants; it does not make ARM64-only models such as Reverb run on 32-bit Android. The [ARMv7 model-loading crash](https://github.com/siva-sub/NekoSpeak/issues/3) is still unverified on hardware. [Release notes and checksums](https://github.com/siva-sub/NekoSpeak/releases/tag/v1.5.9).
-
-**Updating?** The APK uses the stable v1.4.2 signing certificate. The GitHub v1.5.0 prerelease used a different key. **Do not uninstall to force an update**: doing so can erase downloaded models and local voices. See [upgrade compatibility](docs/upgrade-verification.md).
-
-**What changed in 1.5.9:** Reader apps can now bind directly to the speech engine without a system-only permission. Install over 1.5.8 to keep downloaded models and saved voices.
 
 ## 🎯 Motivation
 
